@@ -26,6 +26,28 @@ export async function FormLayout({
 }) {
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 rounded-xl border border-surface-secondary bg-surface-primary p-5 shadow-md dark:border-dark-border dark:bg-dark-surface-secondary dark:shadow-none">
+      <FormLayoutContent subtitle={subtitle} title={title}>
+        {children}
+      </FormLayoutContent>
+    </div>
+  );
+}
+
+/**
+ * The form's header (logo, title, subtitle) and body, without the card around them.
+ * Use it inside another frame, such as MagicCard.
+ */
+export async function FormLayoutContent({
+  children,
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <>
       <header className="flex flex-col gap-3">
         <Pump
           queries={[
@@ -71,7 +93,7 @@ export async function FormLayout({
         </div>
       </header>
       {children}
-    </div>
+    </>
   );
 }
 
